@@ -1,42 +1,48 @@
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.StringTokenizer;
 
+// 2026.11.30
+// 풀이시간 : 15분
 public class Main {
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
-        int N = Integer.parseInt(br.readLine());
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		int N = Integer.parseInt(br.readLine());
+		Deque<Integer> q = new ArrayDeque<>();
+		StringBuilder sb = new StringBuilder();
 
-        int[] A = new int[1000000];
-        int TOP = -1;
-        StringTokenizer st;
+		while (N-- > 0) {
+			StringTokenizer st = new StringTokenizer(br.readLine());
+			int command = Integer.parseInt(st.nextToken());
 
-        for (int i = 0; i < N; i++) {
-            st = new StringTokenizer(br.readLine());
-            int C = Integer.parseInt(st.nextToken());
-
-            switch (C) {
-                case 1:
-                    int X = Integer.parseInt(st.nextToken());
-                    A[++TOP] = X;
-                    break;
-                case 2:
-                    if (TOP < 0) bw.write(-1 + "\n");
-                    else bw.write(A[TOP--] + "\n");
-                    break;
-                case 3:
-                    bw.write(TOP + 1 + "\n");
-                    break;
-                case 4:
-                    if (TOP < 0) bw.write(1 + "\n");
-                    else bw.write(0 + "\n");
-                    break;
-                case 5:
-                    if (TOP < 0) bw.write(-1 + "\n");
-                    else bw.write(A[TOP] + "\n");
-                    break;
-            }
-        }
-        bw.flush();
-    }
+			if (command == 1) {
+				int num = Integer.parseInt(st.nextToken());
+				q.addLast(num);
+			} else if (command == 2) {
+				if(!q.isEmpty()) {
+					sb.append(q.pollLast()).append('\n');
+				} else {
+					sb.append(-1).append('\n');
+				}
+			} else if (command == 3) {
+				sb.append(q.size()).append('\n');
+			} else if (command == 4) {
+				if(!q.isEmpty()) {
+					sb.append(0).append('\n');
+				} else {
+					sb.append(1).append('\n');
+				}
+			} else {
+				if(!q.isEmpty()) {
+					sb.append(q.peekLast()).append('\n');
+				} else{
+					sb.append(-1).append('\n');
+				}
+			}
+		}
+		System.out.println(sb);
+	}
 }
