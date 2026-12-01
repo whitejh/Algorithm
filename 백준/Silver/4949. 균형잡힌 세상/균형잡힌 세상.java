@@ -2,62 +2,59 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayDeque;
+import java.util.Deque;
 
-// 2025/2/25 화요일 오전 10시
-// 늘보코치 1주차
+// 2026.12.01
 // 풀이시간 : 30분
-// 바로 접근법이 생각 안 나서 시간 오래 걸릴 것 같아 괄호 유형이라 판단하고 풀이 참고함
 public class Main {
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringBuilder sb = new StringBuilder();
-        String s;
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringBuilder sb = new StringBuilder();
+		String line = br.readLine();
 
-        while (true) {
-            s = br.readLine();
-            if (s.equals(".")) {
-                break;
-            }
-            sb.append(solve(s)).append('\n');
-        }
-        System.out.println(sb);
+		while (line != null) {
+			// 종료 조건 검사
+			if(line.equals(".")) {
+				break;
+			}
 
-    }
+			boolean isValid = true;
+			Deque<Character> q = new ArrayDeque<>();
+			char[] cArr = line.toCharArray();
 
-    public static String solve(String s) {
-        ArrayDeque<Character> stack = new ArrayDeque<>();
+			// 괄호 검사
+			for (char c : cArr) {
+				if (c == '(' || c == '[') { // 여는 괄호
+					q.addLast(c);
 
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
+				} else if (c == ')' || c == ']') { // 닫는 괄호
+					if (!q.isEmpty()) { // 덱이 비지 않은 경우
+						if (q.peekLast() == '(' && c == ')') {
+							q.pollLast();
+						} else if (q.peekLast() == '[' && c == ']') {
+							q.pollLast();
+						} else {
+							// 괄호의 종류가 일치하지 않는 경우
+							isValid = false;
+							break;
+						}
+					} else { // 덱이 빈 경우
+						isValid = false;
+						break;
+					}
+				}
+			}
 
-            // 여는 괄호일 경우 스택에 push
-            if (c == '(' || c == '[') {
-                stack.push(c);
-            }
-            else if (c == ')') {
-                // 스택이 비어있거나 pop할 원소가 소괄호랑 매칭이 안되는 경우
-                if (stack.isEmpty() || stack.peek() != '(') {
-                    return "no";
-                } else {
-                    stack.pop();
-                }
-            }
-            else if (c == ']') {
-                // 스택이 비어있거나 pop할 원소가 대괄호랑 매칭이 안되는 경우
-                if (stack.isEmpty() || stack.peek() != '[') {
-                    return "no";
-                } else {
-                    stack.pop();
-                }
-            }
+			// yes/no 기록
+			if (isValid && q.isEmpty()) {
+				sb.append("yes").append("\n");
+			} else {
+				sb.append("no").append("\n");
+			}
 
-            // 그 외의 경우에는 불필요한 문자들이기에 skip한다.
-        }
-        if (stack.isEmpty()) {
-            return "yes";
-        } else {
-            return "no";
-        }
-
-    }
+			// 다음 줄 읽기
+			line = br.readLine();
+		}
+		System.out.println(sb);
+	}
 }
