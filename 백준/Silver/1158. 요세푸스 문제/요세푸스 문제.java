@@ -1,36 +1,39 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.StringTokenizer;
+import java.util.*;
+import java.io.*;
 
-// 2025/5/16 금요일
-// 큐
+// 큐 + 시뮬레이션
+// 2026.12.02
+// 풀이시간 : 30분
 public class Main {
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringTokenizer st = new StringTokenizer(br.readLine());
-        int N = Integer.parseInt(st.nextToken());
-        int K = Integer.parseInt(st.nextToken());
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringBuilder sb = new StringBuilder();
+		Deque<Integer> q = new ArrayDeque<>();
 
-        ArrayList<Integer> list = new ArrayList<>();
-        for (int i = 1; i <= N; i++) { // 0번째 사람이 아니라 첫번째 사람이라서
-            list.add(i);
-        }
-        int index = K - 1;
-        System.out.print("<");
+		StringTokenizer st = new StringTokenizer(br.readLine());
+		int N = Integer.parseInt(st.nextToken());
+		int K = Integer.parseInt(st.nextToken());
+		sb.append("<");
 
-        while (!list.isEmpty()) {
-            index %= list.size(); // 중요!
+		for (int i = 1; i <= N; i++) {
+			q.addLast(i);
+		}
 
-            if (list.size() != 1) {
-                System.out.print(list.get(index) + ", ");
-            } else {
-                System.out.print(list.get(index) + ">");
-            }
+		while(!q.isEmpty()) {
+			for (int i = 1; i < K; i++) {
+				q.addLast(q.pollFirst());
+			} // K번째 사람을 제거하기 전까지 앞의 사람들을 뒤로 이동시킨다.
 
-            list.remove(index);
-            index += K - 1;
-        }
-    }
+			// K번째 사람 제거 후, 번호 기록
+			sb.append(q.pollFirst());
+			if(!q.isEmpty()) {
+				sb.append(", ");
+			}
+		}
+		sb.append(">");
+		System.out.print(sb);
+	}
 }
+
+
+
