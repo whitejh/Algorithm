@@ -1,26 +1,25 @@
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-// 카드
-// 2025/2/3 월요일 오후 11시 10분
-// 큐 자료구조 이용
 public class Main {
-    public static void main(String[] args) throws Exception {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        Queue<Integer> queue = new LinkedList<>();
-        int n = Integer.parseInt(br.readLine());
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		int N = Integer.parseInt(br.readLine());
+		Deque<Integer> q = new ArrayDeque<>();
 
-        for(int i=1; i<=n; i++) {
-            queue.add(i);
-        }
+		for (int i = N; i >= 1; i--) { // N : 6
+			q.addLast(i); // 큐
+		} // 6 5 4 3 2 1
 
-        while(queue.size()>1) { // 카드가 1장 남을 때까지
-            queue.poll();       // 맨 위의 카드를 버림
-            queue.add(queue.poll()); // 맨 위의 카드를 가장 아래 카드 밑으로 이동
-        }
+		while (q.size() != 1) {
+			q.pollLast();
+			q.addFirst(q.pollLast());
+		}
 
-        System.out.println(queue.poll()); // 마지막으로 남은 카드 출력
-    }
+		System.out.println(q.poll());
+
+	}
 }
