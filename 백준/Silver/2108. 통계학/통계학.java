@@ -2,7 +2,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Arrays;
-import java.util.StringTokenizer;
 
 // 2026.12.03
 // 풀이시간: 30분
@@ -12,20 +11,19 @@ public class Main {
 		StringBuilder sb = new StringBuilder();
 		int N = Integer.parseInt(br.readLine());
 		int[] arr = new int[N];
+		int sum = 0;
 
 		for (int i = 0; i < N; i++) {
-			StringTokenizer st = new StringTokenizer(br.readLine());
-			int num = Integer.parseInt(st.nextToken());
+			int num = Integer.parseInt(br.readLine());
 			arr[i] = num;
+			sum += num;
 		}
 
-		int answer1 = 0;
-		int answer2 = 0;
+		int answer1, answer2, answer4;
 		int answer3 = 0;
-		int answer4 = 0;
 
 		Arrays.sort(arr); // 오름차순 정렬 {-2, 1, 2, 3, 8}
-		answer1 = (int)Math.round((double)sumMethod(arr) / arr.length); // 산술평균
+		answer1 = (int)Math.round((double) sum / N); // 산술평균 - long 타입을 int로 변환
 		answer2 = arr[N / 2]; // 중앙값
 		answer4 = arr[N - 1] - arr[0]; // 범위
 
@@ -55,17 +53,7 @@ public class Main {
 				}
 			}
 		}
-
 		sb.append(answer1).append("\n").append(answer2).append("\n").append(answer3).append("\n").append(answer4);
 		System.out.print(sb);
-
-	}
-
-	private static int sumMethod(int[] arr) {
-		int sum = 0;
-		for (int j : arr) {
-			sum += j;
-		}
-		return sum;
 	}
 }
