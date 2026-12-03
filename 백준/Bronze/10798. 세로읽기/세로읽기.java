@@ -1,34 +1,35 @@
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
 
-// 세로 읽기
-// 2024/12/16 월요일 오후 9시 2분
+// 2026.12.03
 public class Main {
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringBuilder sb = new StringBuilder();
 
-        char[][] map = new char[5][15]; // 2차원 배열
-        for (int i = 0; i < 5; i++) {
-            for (int j = 0; j < 15; j++) {
-                map[i][j] = ' '; // 2차원 배열을 먼저 빈칸으로 채우기
-            }
-        }
+		char[][] arr = new char[5][15]; // 5행 15열
 
-        for (int i = 0; i < 5; i++) {
-            char text[] = br.readLine().toCharArray(); // 읽어온 문자열을 char배열(각각의 문자)로 변환
-            for (int j = 0; j < text.length; j++) {
-                map[i][j] = text[j];
-            }
-        }
+		for (int i = 0; i < 5; i++) {
+			for (int j = 0; j < 15; j++) {
+				arr[i][j] = ' ';
+			}
+		}
 
-        //세로로 탐색해서 출력
-        for (int j = 0; j < 15; j++) {
-            for (int i = 0; i < 5; i++) {
-                if (map[i][j] != ' ') {
-                    bw.write(map[i][j]);
-                }
-            }
-        }
-        bw.flush();
-    }
+		for (int i = 0; i < 5; i++) { // 세로로 탐색
+			char[] text = br.readLine().toCharArray();
+			for (int j = 0; j < text.length; j++) {
+				arr[i][j] = text[j];
+			}
+		}
+
+		for (int i = 0; i < 15; i++) {
+			for (int j = 0; j < 5; j++) {
+				if(arr[j][i] != ' ')
+					sb.append(arr[j][i]);
+			}
+		}
+		System.out.print(sb);
+	}
 }
