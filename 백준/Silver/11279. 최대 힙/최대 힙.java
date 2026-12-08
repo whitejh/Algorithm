@@ -4,28 +4,29 @@ import java.io.InputStreamReader;
 import java.util.Collections;
 import java.util.PriorityQueue;
 
+// 2026.12.8
+// 풀이시간: 10분
 public class Main {
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        int N = Integer.parseInt(br.readLine());
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringBuilder sb = new StringBuilder();
+		int N = Integer.parseInt(br.readLine());
 
-        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
-        StringBuilder sb = new StringBuilder();
+		PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder()); // 최대힙(내림차순)
 
-        // 전체 시간복잡도 : O(NlogN)
-        for (int i = 0; i < N; i++) {
-            int x = Integer.parseInt(br.readLine());
-            if (x == 0) {
-                if (pq.isEmpty()) {
-                    sb.append(0).append("\n");
-                } else {
-                    sb.append(pq.poll()).append("\n"); // O(logN)
-                }
-            } else {
-                pq.add(x); // O(logN)
-            }
-        }
-
-        System.out.println(sb);
-    }
+		while (N-- > 0) {
+			int num = Integer.parseInt(br.readLine());
+			if (num == 0) {
+				Integer maxNum = pq.poll();
+				if(maxNum == null) {
+					sb.append(0).append("\n");
+				} else{
+					sb.append(maxNum).append("\n");
+				}
+			} else {
+				pq.add(num);
+			}
+		}
+		System.out.print(sb);
+	}
 }
