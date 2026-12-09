@@ -9,7 +9,7 @@ public class Main {
 	public static void main(String[] args) throws IOException {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 		StringBuilder sb = new StringBuilder();
-		PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+		PriorityQueue<Integer> pq = new PriorityQueue<>();
 		int N = Integer.parseInt(br.readLine());
 
 		for (int row = 0; row < N; row++) {
@@ -18,11 +18,11 @@ public class Main {
 			for (int col = 0; col < N; col++) {
 				int num = Integer.parseInt(st.nextToken());
 				pq.add(num);
-			}
-		}
 
-		for (int i = 0; i < N - 1; i++) {
-			pq.poll();
+				if(pq.size() > N) {
+					pq.poll();
+				}
+			}
 		}
 		sb.append(pq.poll());
 		System.out.print(sb);
