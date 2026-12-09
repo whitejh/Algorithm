@@ -1,27 +1,30 @@
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.Collections;
+import java.util.PriorityQueue;
+import java.util.StringTokenizer;
 
-// 우선순위 큐
-// 2025/11/24 월요일 오후 2시 35분
 public class Main {
-    public static void main(String[] args) throws Exception {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        Queue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder()); // N번째 큰 수 : 내림차순 정렬
-        int N = Integer.parseInt(br.readLine());
-        StringTokenizer st;
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringBuilder sb = new StringBuilder();
+		PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+		int N = Integer.parseInt(br.readLine());
 
-        int num;
-        for (int i = 0; i < N; i++) {
-            st = new StringTokenizer(br.readLine());
-            for (int j = 0; j < N; j++) {
-                num = Integer.parseInt(st.nextToken());
-                pq.add(num);
-            }
-        }
+		for (int row = 0; row < N; row++) {
+			StringTokenizer st = new StringTokenizer(br.readLine());
 
-        for (int i = 0; i < N - 1; i++) {
-            pq.poll();
-        }
-        System.out.println(pq.poll());
-    }
+			for (int col = 0; col < N; col++) {
+				int num = Integer.parseInt(st.nextToken());
+				pq.add(num);
+			}
+		}
+
+		for (int i = 0; i < N - 1; i++) {
+			pq.poll();
+		}
+		sb.append(pq.poll());
+		System.out.print(sb);
+	}
 }
