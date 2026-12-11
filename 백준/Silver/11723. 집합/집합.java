@@ -1,46 +1,51 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.*;
-import java.util.Arrays;
-import java.util.StringTokenizer;
+import java.util.*;
 
-// 2025/3/20 목요일 오후 9시
-// 문제 이해!
+// 2026.12.11
+// 풀이시간: 20분
 public class Main {
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		int M = Integer.parseInt(br.readLine());
+		StringBuilder sb = new StringBuilder();
+		boolean[] set = new boolean[21];
 
-        int[] S = new int[21];
-        int M = Integer.parseInt(br.readLine());
+		for (int i = 0; i < M; i++) {
+			StringTokenizer st = new StringTokenizer(br.readLine());
+			String command = st.nextToken();
 
-        for (int i = 0; i < M; i++) {
-            StringTokenizer st = new StringTokenizer(br.readLine());
-            String commend = st.nextToken();
-            int x = -1;
-            switch (commend) {
-                case "add":
-                    x = Integer.parseInt(st.nextToken());
-                    S[x] = 1;
-                    break;
-                case "remove":
-                    x = Integer.parseInt(st.nextToken());
-                    S[x] = 0;
-                    break;
-                case "check":
-                    x = Integer.parseInt(st.nextToken());
-                    bw.write(S[x] +"\n");
-                    break;
-                case "toggle":
-                    x = Integer.parseInt(st.nextToken());
-                    S[x] = (S[x] + 1) % 2;
-                    break;
-                case "all":
-                    Arrays.fill(S, 1);
-                    break;
-                case "empty":
-                    Arrays.fill(S, 0);
-                    break;
-            }
-        }
-        bw.flush();
-    }
+			if(command.equals("add")) {
+				int num = Integer.parseInt(st.nextToken());
+				set[num] = true;
+			}
+			else if(command.equals("remove")) {
+				int num = Integer.parseInt(st.nextToken());
+				set[num] = false;
+			}
+			else if(command.equals("check")) {
+				int num = Integer.parseInt(st.nextToken());
+				if(set[num]) sb.append(1).append("\n");
+				else sb.append(0).append("\n");
+			}
+			else if(command.equals("toggle")) {
+				int num = Integer.parseInt(st.nextToken());
+				if(set[num]) set[num] = false;
+				else set[num] = true;
+			}
+			else if(command.equals("all")) {
+				for (int j = 1; j <= 20; j++) {
+					set[j] = true;
+				}
+			}
+			else if(command.equals("empty")) {
+				for (int j = 1; j <= 20; j++) {
+					set[j] = false;
+				}
+			}
+		}
+		System.out.print(sb);
+	}
 }

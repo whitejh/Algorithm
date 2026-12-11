@@ -1,30 +1,30 @@
 # [Silver V] 집합 - 11723 
 
-[문제 링크](https://www.acmicpc.net/problem/11723) 
+[문제 링크](https://acmicpc.net/problem/11723) 
 
 ### 성능 요약
 
-메모리: 299132 KB, 시간: 1092 ms
+메모리: 312836 KB, 시간: 843 ms, 언어: Java 11
 
 ### 분류
 
-비트마스킹, 구현
+비트마스킹, 구현, 집합과 맵
 
 ### 제출 일자
 
-2025년 3월 20일 21:26:08
+2026년 12월 11일 12:34:21
 
 ### 문제 설명
 
 <p>비어있는 공집합 S가 주어졌을 때, 아래 연산을 수행하는 프로그램을 작성하시오.</p>
 
 <ul>
-	<li><code>add x</code>: S에 x를 추가한다. (1 ≤ x ≤ 20) S에 x가 이미 있는 경우에는 연산을 무시한다.</li>
-	<li><code>remove x</code>: S에서 x를 제거한다. (1 ≤ x ≤ 20) S에 x가 없는 경우에는 연산을 무시한다.</li>
-	<li><code>check x</code>: S에 x가 있으면 1을, 없으면 0을 출력한다. (1 ≤ x ≤ 20)</li>
-	<li><code>toggle x</code>: S에 x가 있으면 x를 제거하고, 없으면 x를 추가한다. (1 ≤ x ≤ 20)</li>
-	<li><code>all</code>: S를 {1, 2, ..., 20} 으로 바꾼다.</li>
-	<li><code>empty</code>: S를 공집합으로 바꾼다.</li>
+<li><code>add x</code>: S에 x를 추가한다. (1 ≤ x ≤ 20) S에 x가 이미 있는 경우에는 연산을 무시한다.</li>
+<li><code>remove x</code>: S에서 x를 제거한다. (1 ≤ x ≤ 20) S에 x가 없는 경우에는 연산을 무시한다.</li>
+<li><code>check x</code>: S에 x가 있으면 1을, 없으면 0을 출력한다. (1 ≤ x ≤ 20)</li>
+<li><code>toggle x</code>: S에 x가 있으면 x를 제거하고, 없으면 x를 추가한다. (1 ≤ x ≤ 20)</li>
+<li><code>all</code>: S를 {1, 2, ..., 20} 으로 바꾼다.</li>
+<li><code>empty</code>: S를 공집합으로 바꾼다.</li>
 </ul>
 
 ### 입력 
