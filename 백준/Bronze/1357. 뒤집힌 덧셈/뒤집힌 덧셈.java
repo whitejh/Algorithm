@@ -12,25 +12,12 @@ public class Main {
 		String x = st.nextToken();
 		String y = st.nextToken();
 
-		String reverseX = "";
-		String reverseY = "";
-		for (int i = x.length() - 1; i >= 0; i--) {
-			reverseX += x.charAt(i);
-		}
-		for (int j = y.length() - 1; j >= 0; j--) {
-			reverseY += y.charAt(j);
-		}
-		int X = Integer.parseInt(reverseX);
-		int Y = Integer.parseInt(reverseY);
+		int reverseX = Integer.parseInt(new StringBuilder(x).reverse().toString());
+		int reverseY = Integer.parseInt(new StringBuilder(y).reverse().toString());
 
-		int sum = X + Y;
-		String result = String.valueOf(sum);
+		int sum = reverseX + reverseY;
+		String reverseSum = new StringBuilder(String.valueOf(sum)).reverse().toString();
 
-		String reverseResult = "";
-		for (int i = result.length() - 1; i >= 0; i--) {
-			reverseResult += result.charAt(i);
-		}
-        System.out.println(Integer.parseInt(reverseResult));
-
+		System.out.println(Integer.parseInt(reverseSum));
 	}
 }
