@@ -1,28 +1,35 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.*;
 
-//2025/4/1 화요일 오후 4시 7분
 public class Main {
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringBuffer sb = new StringBuffer();
-        String s;
-        while ((s = br.readLine()) != null) {
-            int small = 0;  //소문자 개수
-            int capital = 0;   //대문자 개수
-            int number = 0;  //숫자 개수
-            int space = 0;  //공백 개수
-            for (int i = 0; i < s.length(); i++) {
-                char c = s.charAt(i);
-                if (c == ' ') space++;
-                if (Character.isUpperCase(c)) capital++;
-                if (Character.isLowerCase(c)) small++;
-                if (Character.isDigit(c)) number++;
-            }
-            sb.append(small + " " + capital + " " + number + " " + space + "\n");
-        }
-        System.out.print(sb);
-    }
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringBuilder sb = new StringBuilder();
+
+		String line;
+		while ((line = br.readLine()) != null) {
+			int a = 0; //소문자
+			int b = 0; //대문자
+			int c = 0; //숫자
+			int d = 0; //공백
+			for (int i = 0; i < line.length(); i++) {
+				char ch = line.charAt(i);
+				if (ch >= 'A' && ch <= 'Z') { // 대문자
+					b++;
+				} else if (ch >='a' && ch <= 'z') {
+					a++;
+				} else if (ch >= '0' && ch <= '9') {
+					c++;
+				} else if (ch == ' ') {
+					d++;
+				}
+			}
+			sb.append(a).append(" ")
+				.append(b).append(" ")
+				.append(c).append(" ").
+				append(d).append("\n");
+		}
+		System.out.print(sb);
+	}
 }
