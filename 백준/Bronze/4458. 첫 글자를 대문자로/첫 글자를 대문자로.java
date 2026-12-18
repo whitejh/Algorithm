@@ -10,10 +10,10 @@ public class Main {
 
 		for (int i = 0; i < N; i++) {
 			String line = br.readLine();
-			char[] arr = line.toCharArray();
-			arr[0] = Character.toUpperCase(arr[0]);
-			line = String.valueOf(arr);
-			sb.append(line).append("\n");
+			sb.append(Character.toUpperCase(line.charAt(0)))
+				.append(line.substring(1))
+				.append(("\n"));
+			
 		}
 		System.out.print(sb);
 	}
