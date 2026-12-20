@@ -1,77 +1,83 @@
-import java.util.*;
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Queue;
+import java.util.StringTokenizer;
 
 public class Main {
-    static ArrayList<Integer>[] list; // 인접 리스트
-    static boolean[] visited;
-    static int N, M, V;
+	static int N, M, V;
+	static ArrayList<Integer>[] graph;
+	static boolean[] visited;
 
-    public static void dfs(int idx) {
-        visited[idx] = true;
-        System.out.print(idx + " ");
+	static void dfs(int cur) {
+		visited[cur] = true;
+		System.out.print(cur + " ");
 
-        // 연결된 노드들만 탐색
-        for (int next : list[idx]) {
-            if (!visited[next]) {
-                dfs(next);
-            }
-        }
-    }
+		// 연결된 노드들만 탐색
+		for (int next : graph[cur]) {
+			if (!visited[next]) {
+				dfs(next);
+			}
+		}
+	}
 
-    public static void bfs() {
-        Queue<Integer> queue = new LinkedList<>(); // Queue 인터페이스 권장
-        visited = new boolean[N + 1];
+	static void bfs() {
+		Queue<Integer> q = new ArrayDeque<>();
+		q.offer(V);
+		visited[V] = true;
 
-        queue.add(V);
-        visited[V] = true;
+		// 현재 정점 출력
+		while (!q.isEmpty()) {
+			int cur = q.poll();
+			System.out.print(cur + " ");
 
-        while (!queue.isEmpty()) {
-            int idx = queue.poll();
-            System.out.print(idx + " ");
+			for (int next : graph[cur]) {
+				if (!visited[next]) {
+					q.add(next);
+					visited[next] = true;
+				}
+			}
+		}
+	}
 
-            for (int next : list[idx]) {
-                if (!visited[next]) {
-                    queue.add(next);
-                    visited[next] = true;
-                }
-            }
-        }
-    }
+	public static void main(String[] args) throws IOException {
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		StringBuilder sb = new StringBuilder();
+		StringTokenizer st = new StringTokenizer(br.readLine());
 
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringTokenizer st = new StringTokenizer(br.readLine());
-        
-        N = Integer.parseInt(st.nextToken());
-        M = Integer.parseInt(st.nextToken());
-        V = Integer.parseInt(st.nextToken());
+		N = Integer.parseInt(st.nextToken());
+		M = Integer.parseInt(st.nextToken());
+		V = Integer.parseInt(st.nextToken());
 
-        // 1. 인접 리스트 초기화
-        list = new ArrayList[N + 1];
-        for (int i = 1; i <= N; i++) {
-            list[i] = new ArrayList<>();
-        }
+		graph = new ArrayList[N + 1];
+		for (int i = 1; i <= N; i++) {
+			graph[i] = new ArrayList<>();
+		}
 
-        // 2. 간선 정보 입력
-        for (int i = 0; i < M; i++) {
-            st = new StringTokenizer(br.readLine());
-            int x = Integer.parseInt(st.nextToken());
-            int y = Integer.parseInt(st.nextToken());
-            list[x].add(y);
-            list[y].add(x);
-        }
+		for (int i = 0; i < M; i++) {
+			st = new StringTokenizer(br.readLine());
+			int x = Integer.parseInt(st.nextToken());
+			int y = Integer.parseInt(st.nextToken());
+			graph[x].add(y);
+			graph[y].add(x);
+		}
 
-        // 3. 작은 번호부터 방문하기 위해 정렬 
-        for (int i = 1; i <= N; i++) {
-            Collections.sort(list[i]);
-        }
+		for (int i = 1; i <= N; i++) {
+			Collections.sort(graph[i]); // 작은 번호부터 방문하기 위해 정렬
+		}
 
-        // DFS 실행
-        visited = new boolean[N + 1];
-        dfs(V);
-        System.out.println();
+		visited = new boolean[N + 1];
+		dfs(V);
+		System.out.println();
 
-        // BFS 실행
-        bfs();
-    }
+		Arrays.fill(visited, false); // == visited = new boolean[N+1]; // 초기화
+
+		bfs();
+	}
 }
+
+// 단, 방문할 수 있는 정점이 여러 개인 경우에는 정점 번호가 작은 것을 먼저 방문
