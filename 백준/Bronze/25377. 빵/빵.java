@@ -12,18 +12,18 @@ public class Main {
 		boolean check = false;
 		for (int i = 0; i < N; i++) {
 			StringTokenizer st = new StringTokenizer(br.readLine());
-			int A =  Integer.parseInt(st.nextToken());
-			int B =  Integer.parseInt(st.nextToken());
+			int A = Integer.parseInt(st.nextToken());
+			int B = Integer.parseInt(st.nextToken());
 
-			if(A <= B) {
-				result = B;
+			if (A <= B) {
+				if (!check || B < result) {
+					result = B;
+				}
 				check = true;
-			} else if(A > B) {
-				continue;
 			}
 		}
 
-		if(!check) {
+		if (!check) {
 			System.out.println(-1);
 		} else {
 			System.out.println(result);
